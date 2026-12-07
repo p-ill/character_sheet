@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>자캐 소개 시트</title>
+<title>자캐 시트 생성기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b3440'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='%23c8d0da'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Jua&family=Do+Hyeon&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Gaegu:wght@400;700&family=Hi+Melody&display=swap">
 <style>
@@ -49,28 +50,6 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 .pvol{position:absolute;left:200px;top:112px;width:230px;height:16px}
 .pvol i{position:absolute;left:150px;top:7px;width:54px;height:3px;border-radius:2px;background:var(--pink,#fff)}
 
-.modal{position:fixed;inset:0;background:rgba(20,24,30,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
-.card{background:#fff;border-radius:22px;width:min(520px,100%);padding:24px;max-height:90vh;overflow:auto}
-.card h2{margin:0 0 4px;font-size:22px}
-.card .sub{margin:0 0 18px;color:#5b6570;font-size:14px}
-.card label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #cfd5dc;border-radius:12px}
-.row a{display:inline-flex;align-items:center;text-decoration:none;border-radius:999px;padding:11px 16px;font-weight:600;font-size:15px}
-.msg{min-height:22px;font-size:14px;color:#a33;margin-top:10px}
-.msg.ok{color:#2a7a43}
-.results{display:flex;flex-direction:column;gap:4px;margin-top:12px;max-height:min(46vh,380px);overflow-y:auto}
-.res{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid transparent;border-radius:12px;padding:6px;font-weight:400}
-.res:hover,.res:focus-visible{background:#f3f5f7;border-color:#d6dbe1}
-.res img{width:52px;height:52px;border-radius:6px;flex:0 0 auto;object-fit:cover;background:#e6e9ed}
-.rt{display:flex;flex-direction:column;min-width:0}
-.rt b,.rt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rt b{font-size:15px}
-.rt small{font-size:13px;color:#5b6570}
-.alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid #e3e7eb;font-size:14px}
-.ptip{width:100%;font-size:13px;color:#5b6570}
-.foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
-
 .pals{margin-top:14px;background:#fff;border:1px solid #d6dbe1;border-radius:16px;padding:6px 0}
 .palette{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:14px;font-weight:600}
 .pl{flex:0 0 auto;width:92px}
@@ -94,6 +73,22 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 .tgl input::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
 .tgl input:checked{background:var(--accent)}
 .tgl input:checked::after{transform:translateX(18px)}
+.intro{position:fixed;inset:0;background:rgba(20,24,30,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.icard{background:#fff;border-radius:22px;width:min(600px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:28px 28px 24px}
+.icard h2{margin:0 0 12px;font-size:28px;letter-spacing:-.02em}
+.icard h3{margin:22px 0 4px;font-size:18px;padding-top:18px;border-top:1px solid #e3e7eb}
+.icard h4{margin:14px 0 4px;font-size:15px;color:#3d4650}
+.icard ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+.icard li{margin:3px 0}
+.icard .lead{font-size:16px}
+.istart{display:block;width:100%;margin-top:22px;padding:14px}
+.bgimg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:0 14px 10px 116px;font-size:14px}
+.bgimg .seg{display:inline-flex;border:1px solid #cfd5dc;border-radius:999px;overflow:hidden}
+.bgimg .seg button{border-radius:0;padding:7px 14px;background:#fff;color:var(--ink);font-size:14px}
+.bgimg .seg button.on{background:var(--accent);color:#fff}
+.bgimg label{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.bgimg input[type=range]{width:130px;accent-color:var(--accent)}
+.mini{padding:7px 14px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;z-index:20}
 @media(max-width:700px){
 .top{padding-top:14px}
@@ -108,13 +103,17 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 .custom{padding:3px}
 .custom input{width:26px;height:26px}
 .ct{display:none}
+.bgimg{padding:0 14px 10px}
+.icard{padding:22px 18px 18px}
+.icard h2{font-size:24px}
 }
 </style>
 </head>
 <body>
 <div class="top">
-  <div><h1>자캐 소개 시트</h1><p>사진 칸을 눌러 이미지를 넣고, 글자 칸은 눌러서 바로 입력하세요.</p></div>
+  <div><h1>자캐 시트 생성기</h1><p>사진 칸을 눌러 이미지를 넣고, 글자 칸은 눌러서 바로 입력하세요.</p></div>
   <div class="btns">
+    <button class="ghost" id="help">사용법</button>
     <button class="ghost" id="reset">전체 초기화</button>
     <button class="primary" id="save">JPG로 저장</button>
   </div>
@@ -153,9 +152,16 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 </div></div>
 
 <div class="pals">
-  <div class="palette"><span class="pl">배경색</span><div id="bgSw" class="sws"></div><label class="custom"><input type="color" id="bgPick"><span class="ct">직접 고르기</span></label></div>
+  <div class="palette"><span class="pl">배경 색</span><div id="bgSw" class="sws"></div><label class="custom"><input type="color" id="bgPick"><span class="ct">직접 고르기</span></label><button class="ghost mini" id="bgUp" type="button">사진 첨부</button></div>
+  <div class="bgimg" id="bgCtl" hidden>
+    <span class="seg"><button type="button" class="on" data-m="cover">꽉 채우기</button><button type="button" data-m="contain">전체 보이기</button></span>
+    <label>크기 <input type="range" id="bgZoom" min="50" max="300" value="100"></label>
+    <label>좌우 <input type="range" id="bgX" min="0" max="100" value="50"></label>
+    <label>상하 <input type="range" id="bgY" min="0" max="100" value="50"></label>
+    <button class="ghost mini" id="bgDel" type="button">사진 빼기</button>
+  </div>
   <div class="palette"><span class="pl">글상자 색</span><div id="boxSw" class="sws"></div><label class="custom"><input type="color" id="boxPick"><span class="ct">직접 고르기</span></label></div>
-  <div class="palette"><span class="pl">플레이어</span><div id="plSw" class="sws"></div><label class="custom"><input type="color" id="plPick"><span class="ct">직접 고르기</span></label><label class="tgl"><input type="checkbox" id="plGrad" checked><span>그라데이션</span></label></div>
+  <div class="palette"><span class="pl">플레이어 색</span><div id="plSw" class="sws"></div><label class="custom"><input type="color" id="plPick"><span class="ct">직접 고르기</span></label><label class="tgl"><input type="checkbox" id="plGrad" checked><span>그라데이션</span></label></div>
   <div class="palette"><span class="pl">글꼴</span><div id="fonts" class="fonts"></div></div>
   <div class="palette"><span class="pl">글자 크기</span>
     <div class="sizer">
@@ -171,22 +177,31 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 
 <input type="file" id="file" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
 
-<div class="modal" id="modal" hidden>
-  <div class="card">
-    <h2>테마곡 넣기</h2>
-    <p class="sub">곡을 검색해서 고르면 앨범 커버와 '가수 - 노래'가 한 번에 들어가요.</p>
-    <form class="row" id="sform">
-      <input id="q" type="search" placeholder="곡 제목이나 가수" autocomplete="off" enterkeyhint="search">
-      <button class="primary" type="submit">검색</button>
-    </form>
-    <div class="results" id="results"></div>
-    <div class="msg" id="msg"></div>
-    <div class="alt">
-      <span>찾는 곡이 없나요?</span>
-      <button class="ghost" id="upCover" type="button">갤러리에서 커버 올리기</button>
-      <span class="ptip">캡처한 커버 이미지를 이 창에 붙여넣어도 돼요</span>
-    </div>
-    <div class="foot"><span></span><button class="ghost" id="close" type="button">닫기</button></div>
+<input type="file" id="bgFile" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0" tabindex="-1" aria-hidden="true">
+
+<div class="intro" id="intro" hidden>
+  <div class="icard" role="dialog" aria-labelledby="introTitle">
+    <h2 id="introTitle">자캐 시트 생성기</h2>
+    <ul class="lead">
+      <li>자캐 외관과 테마곡, 모티브 캐릭터를 한번에 소개할 수 있는 틀 생성기입니다.</li>
+      <li>별도 어플 다운로드 필요없이 해당 사이트에서 jpg 파일까지 다운로드 가능합니다.</li>
+      <li>해당 틀을 기반으로 한 2차 수정 가능합니다.</li>
+    </ul>
+    <h3>서식 사용 방법</h3>
+    <h4>1. 상단</h4>
+    <ul>
+      <li><b>화면 맞춤</b>: 전체 시트와 하단 서식이 한꺼번에 보입니다. PC에서 수정하기 편합니다.</li>
+      <li><b>크게 보기</b>: 시트가 확대되어 보입니다. 스크롤로 시트를 이동할 수 있습니다. 모바일에서 수정하기 편합니다.</li>
+    </ul>
+    <h4>2. 하단</h4>
+    <ul>
+      <li><b>배경 색</b>: 전체 시트의 배경 색을 바꿀 수 있습니다. 직접 갤러리에서 첨부도 가능합니다.</li>
+      <li><b>글상자 색</b>: 현재 클릭 중인 글 상자의 색을 바꿀 수 있습니다.</li>
+      <li><b>플레이어 색</b>: 좌측 하단, 뮤직 플레이어 위젯의 색을 바꿀 수 있습니다. (그라데이션 여부 선택 가능)</li>
+      <li><b>글꼴</b>: 전체 글 상자의 폰트를 바꿀 수 있습니다.</li>
+      <li><b>글자 크기</b>: 현재 선택 중인 글 상자의 글자 크기를 바꿀 수 있습니다.</li>
+    </ul>
+    <button class="primary istart" id="introClose" type="button">시작하기</button>
   </div>
 </div>
 
@@ -195,8 +210,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 {
 const $=s=>document.querySelector(s);
 const W=1400,H=780;
-const sheet=$('#sheet'),stage=$('#stage'),scroller=$('#scroller'),file=$('#file'),modal=$('#modal'),msg=$('#msg');
-let target=null,zoom='fit',sheetBg='#ffffff';
+const sheet=$('#sheet'),stage=$('#stage'),scroller=$('#scroller'),file=$('#file');
+let target=null,zoom='fit',sheetBg='#ffffff',selEd=null;
 
 /* 화면 맞춤 / 크게 보기 */
 const fit=()=>{const base=scroller.clientWidth/W;const s=zoom==='big'?Math.max(base,.62):Math.min(base,1);
@@ -258,7 +273,7 @@ file.onchange=()=>{const f=file.files[0];if(f&&target)readFile(f,target)};
 function readFile(f,box){const r=new FileReader();r.onload=()=>apply(box,r.result).catch(()=>toast('이미지를 열 수 없어요'));r.readAsDataURL(f)}
 
 document.querySelectorAll('.img,#cover').forEach(box=>{
-  box.addEventListener('click',()=>box.id==='cover'?openModal():pick(box));
+  box.addEventListener('click',()=>pick(box));
   box.addEventListener('dragover',e=>{e.preventDefault();box.classList.add('drag')});
   box.addEventListener('dragleave',()=>box.classList.remove('drag'));
   box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/'))readFile(f,box)});
@@ -281,9 +296,14 @@ function makePalette(row,pickEl,presets,applyFn){
   set(presets[0]);return set;
 }
 const setBg=makePalette($('#bgSw'),$('#bgPick'),['#ffffff','#f6f1ea','#fde2e4','#ffe8cc','#fff6bf','#e3f4dd','#dcefff','#e6e0ff','#2b2f36','#1d2540'],
-  hex=>{sheetBg=hex;sheet.style.background=hex});
+  hex=>{sheetBg=hex;sheet.style.backgroundColor=hex});
+let boxReady=false;
 const setBox=makePalette($('#boxSw'),$('#boxPick'),['#ffffff','#f3e9dc','#f9c9d1','#ffd6a5','#fdf0a6','#cbe9c3','#bfe0ff','#d6ccff','#1f2328','#2b3a67','#5b2a3c'],
-  (hex,ink)=>sheet.querySelectorAll('.box').forEach(b=>{b.style.setProperty('--tagbg',hex);b.style.setProperty('--tagink',ink)}));
+  (hex,ink)=>{if(!boxReady)return;
+    const t=selEd&&selEd.closest('.tag');
+    if(!t){toast(selEd?'이 칸은 플레이어 색을 따라가요':'먼저 색을 바꿀 글 상자를 눌러 주세요');return}
+    t.style.setProperty('--tagbg',hex);t.style.setProperty('--tagink',ink)});
+boxReady=true;
 
 /* 플레이어 색: 몸체를 고르면 아이콘·볼륨선은 밝기에 맞춰 흰색/검정 */
 const player=$('#player');
@@ -313,7 +333,6 @@ function setFont(f){sheet.style.fontFamily=`'${f}',Pretendard,sans-serif`;
 $('#fonts').addEventListener('click',e=>{const b=e.target.closest('.fo');if(b)setFont(b.dataset.f)});
 
 /* 글자 크기: 마지막으로 누른 칸에 적용 */
-let selEd=null;
 const sR=$('#sRange'),sO=$('#sOut');
 const curSize=ed=>parseFloat(getComputedStyle(ed).fontSize);
 sheet.addEventListener('focusin',e=>{const ed=e.target.closest('.ed');if(!ed)return;
@@ -326,63 +345,36 @@ sR.addEventListener('input',()=>setSize(+sR.value));
 $('#sMinus').onclick=()=>setSize((selEd?Math.round(curSize(selEd)):26)-2);
 $('#sPlus').onclick=()=>setSize((selEd?Math.round(curSize(selEd)):26)+2);
 
-/* 테마곡: iTunes 검색 */
-const cover=$('#cover'),songTitle=$('.ptitle .ed'),results=$('#results');
-function openModal(){modal.hidden=false;say('');const t=songTitle.textContent.trim();if(t&&!$('#q').value)$('#q').value=t;
-  if(!matchMedia('(pointer:coarse)').matches)$('#q').focus()}
-$('#close').onclick=()=>modal.hidden=true;
-modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true});
-$('#upCover').onclick=()=>{modal.hidden=true;pick(cover)};
-const say=(t,ok)=>{msg.textContent=t;msg.className='msg'+(ok?' ok':'')};
-
-/* fetch가 막히면 JSONP로 한 번 더 */
-function itunes(term){
-  const base=`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=music&entity=song&limit=24&country=KR`;
-  return fetch(base).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>new Promise((ok,no)=>{
-    const cb='itcb'+Date.now(),sc=document.createElement('script');
-    const t=setTimeout(()=>{cleanup();no()},8000);
-    function cleanup(){clearTimeout(t);delete window[cb];sc.remove()}
-    window[cb]=d=>{cleanup();ok(d)};sc.onerror=()=>{cleanup();no()};
-    sc.src=base+'&callback='+cb;document.head.appendChild(sc);
-  }));
+/* 배경 사진 */
+let bgImg=null,bgMode='cover';
+const bgCtl=$('#bgCtl'),bgFile=$('#bgFile');
+function drawBg(){
+  if(!bgImg){sheet.style.backgroundImage='';bgCtl.hidden=true;return}
+  bgCtl.hidden=false;
+  const base=bgMode==='cover'?Math.max(W/bgImg.w,H/bgImg.h):Math.min(W/bgImg.w,H/bgImg.h);
+  const k=base*$('#bgZoom').value/100;
+  sheet.style.backgroundImage=`url(${bgImg.src})`;sheet.style.backgroundRepeat='no-repeat';
+  sheet.style.backgroundSize=`${Math.round(bgImg.w*k)}px ${Math.round(bgImg.h*k)}px`;
+  sheet.style.backgroundPosition=`${$('#bgX').value}% ${$('#bgY').value}%`;
 }
-let found=[],seq=0;
-async function search(){
-  const term=$('#q').value.trim();if(!term){results.innerHTML='';say('');return}
-  const my=++seq;say('검색 중…',true);
-  try{
-    const d=await itunes(term);if(my!==seq)return;
-    found=(d.results||[]).filter(r=>r.artworkUrl100);
-    if(!found.length){results.innerHTML='';say('검색 결과가 없어요. 영어 제목이나 가수 이름으로도 찾아보세요.');return}
-    say('');
-    results.innerHTML=found.map((r,i)=>`<button type="button" class="res" data-i="${i}">
-      <img src="${esc(r.artworkUrl100)}" alt="" loading="lazy">
-      <span class="rt"><b>${esc(r.trackName)}</b><small>${esc(r.artistName)} · ${esc(r.collectionName||'')}</small></span></button>`).join('');
-  }catch(e){if(my===seq){results.innerHTML='';say('검색이 안 돼요. 인터넷 연결을 확인하거나, 갤러리에서 커버를 올려 주세요.')}}
-}
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tmr;
-$('#q').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(search,450)});
-$('#sform').addEventListener('submit',e=>{e.preventDefault();clearTimeout(tmr);search();$('#q').blur()});
+$('#bgUp').onclick=()=>{bgFile.value='';bgFile.click()};
+bgFile.onchange=()=>{const f=bgFile.files[0];if(!f)return;const r=new FileReader();
+  r.onload=async()=>{try{const im=await loadImg(r.result);bgImg={src:r.result,w:im.naturalWidth,h:im.naturalHeight};
+    $('#bgZoom').value=100;$('#bgX').value=50;$('#bgY').value=50;drawBg()}catch(e){toast('이미지를 열 수 없어요')}};
+  r.readAsDataURL(f)};
+bgCtl.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bgMode=b.dataset.m;
+  bgCtl.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));drawBg()});
+['bgZoom','bgX','bgY'].forEach(id=>$('#'+id).addEventListener('input',drawBg));
+$('#bgDel').onclick=()=>{bgImg=null;drawBg()};
 
-results.addEventListener('click',async e=>{
-  const b=e.target.closest('.res');if(!b)return;const r=found[+b.dataset.i];
-  say('커버 가져오는 중…',true);
-  const big=r.artworkUrl100.replace(/\/\d+x\d+bb\./,'/1000x1000bb.');
-  try{await apply(cover,big)}catch(err){
-    try{await apply(cover,r.artworkUrl100)}catch(err2){say('이 곡은 커버를 가져오지 못했어요. 갤러리에서 올려 주세요.');return}
-  }
-  songTitle.textContent=`${r.artistName} - ${r.trackName}`;
-  say('완료!',true);setTimeout(()=>modal.hidden=true,500);
-});
-
-/* 창이 열려 있을 때 이미지 붙여넣기 */
-document.addEventListener('paste',e=>{
-  if(modal.hidden)return;
-  const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));
-  if(!it)return;e.preventDefault();
-  readFile(it.getAsFile(),cover);modal.hidden=true;toast('붙여넣은 이미지를 커버로 넣었어요');
-});
+/* 안내창: 처음 방문 때 한 번, 이후엔 '사용법' 버튼으로 */
+const intro=$('#intro');
+let seen=false;try{seen=localStorage.getItem('csg_intro_seen')==='1'}catch(e){}
+if(!seen)intro.hidden=false;
+$('#introClose').onclick=()=>{intro.hidden=true;try{localStorage.setItem('csg_intro_seen','1')}catch(e){}};
+intro.addEventListener('click',e=>{if(e.target===intro)$('#introClose').click()});
+$('#help').onclick=()=>{intro.hidden=false;intro.querySelector('.icard').scrollTop=0};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)$('#introClose').click()});
 
 /* 초기화 */
 const rb=$('#reset');
@@ -391,8 +383,8 @@ rb.onclick=()=>{
   document.querySelectorAll('.ed').forEach(e=>{e.innerHTML='';e.style.fontSize='';e.parentElement.classList.remove('sel-box')});
   selEd=null;$('#sizeNow').textContent='글자 칸을 하나 누르면 그 칸의 크기를 바꿔요';setFont('Pretendard');
   document.querySelectorAll('.img,#cover').forEach(b=>{b.style.backgroundImage='';b.classList.remove('has')});
-  document.querySelectorAll('.reftag').forEach(t=>{t.style.removeProperty('--tagbg');t.style.removeProperty('--tagink')});
-  $('#plGrad').checked=true;plGrad=true;setPl('#111111');setBg('#ffffff');setBox('#ffffff');
+  $('#plGrad').checked=true;plGrad=true;setPl('#111111');setBg('#ffffff');bgImg=null;drawBg();
+  document.querySelectorAll('.tag').forEach(t=>{t.style.removeProperty('--tagbg');t.style.removeProperty('--tagink')});
   delete rb.dataset.arm;rb.textContent='전체 초기화';
 };
 
