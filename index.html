@@ -89,6 +89,19 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
 .bgimg label{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .bgimg input[type=range]{width:130px;accent-color:var(--accent)}
 .mini{padding:7px 14px;font-size:14px}
+.scard{width:min(520px,100%)}
+.ssub{margin:0 0 18px;color:#5b6570;font-size:15px}
+.ssub.small{margin:18px 0 0;font-size:13px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px 14px;border-radius:16px;background:#f3f5f7;border:2px solid transparent;color:var(--ink)}
+.opt:hover,.opt:focus-visible{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:#fff}
+.opt b{font-size:17px}
+.mini-sheet{display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;max-width:120px;aspect-ratio:1400/780;padding:6px 6px 6px 54%;background:#fff;border:1px solid #d6dbe1;border-radius:6px;position:relative}
+.mini-sheet::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:40%;background:#c8d0da;border-radius:4px}
+.mini-sheet i{display:block;background:#8a949e;border-radius:3px}
+.n1 i{height:80%}.n2 i{height:38%}.n3 i{height:24%}
+.credit{position:absolute;right:26px;bottom:9px;font:500 13px/1 Pretendard,sans-serif;letter-spacing:.04em;color:var(--sink,#1f2328);opacity:.5;pointer-events:none;z-index:3}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2328;color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;z-index:20}
 @media(max-width:700px){
 .top{padding-top:14px}
@@ -114,6 +127,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
   <div><h1>자캐 시트 생성기</h1><p>사진 칸을 눌러 이미지를 넣고, 글자 칸은 눌러서 바로 입력하세요.</p></div>
   <div class="btns">
     <button class="ghost" id="help">사용법</button>
+    <button class="ghost" id="refBtn">레퍼런스 개수</button>
     <button class="ghost" id="reset">전체 초기화</button>
     <button class="primary" id="save">JPG로 저장</button>
   </div>
@@ -142,11 +156,12 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
     </div>
   </div>
 
-  <div class="img" data-tag="t1" style="left:644px;top:50px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
+  <div class="img ref" id="r1" data-tag="t1" style="left:644px;top:50px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
   <div class="tag reftag" id="t1" style="left:1076px;top:22px;width:304px;height:84px"><div class="ed" contenteditable="true" data-ph="작품명 - 캐릭터명"></div></div>
-  <div class="img" data-tag="t2" style="left:644px;top:294px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
+  <div class="img ref" id="r2" data-tag="t2" style="left:644px;top:294px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
   <div class="tag reftag" id="t2" style="left:1076px;top:266px;width:304px;height:84px"><div class="ed" contenteditable="true" data-ph="작품명 - 캐릭터명"></div></div>
-  <div class="img" data-tag="t3" style="left:644px;top:538px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
+  <div class="img ref" id="r3" data-tag="t3" style="left:644px;top:538px;width:712px;height:220px"><div class="hint">모티브 캐릭터 / 레퍼런스 사진</div></div>
+  <div class="credit">@avera9__e</div>
   <div class="tag reftag" id="t3" style="left:1076px;top:510px;width:304px;height:84px"><div class="ed" contenteditable="true" data-ph="작품명 - 캐릭터명"></div></div>
 </div>
 </div></div>
@@ -192,6 +207,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
     <ul>
       <li><b>화면 맞춤</b>: 전체 시트와 하단 서식이 한꺼번에 보입니다. PC에서 수정하기 편합니다.</li>
       <li><b>크게 보기</b>: 시트가 확대되어 보입니다. 스크롤로 시트를 이동할 수 있습니다. 모바일에서 수정하기 편합니다.</li>
+      <li><b>레퍼런스 개수</b>: 모티브 캐릭터 사진 칸 개수(1~3개)를 다시 고를 수 있습니다.</li>
     </ul>
     <h4>2. 하단</h4>
     <ul>
@@ -202,6 +218,19 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 20p
       <li><b>글자 크기</b>: 현재 선택 중인 글 상자의 글자 크기를 바꿀 수 있습니다.</li>
     </ul>
     <button class="primary istart" id="introClose" type="button">시작하기</button>
+  </div>
+</div>
+
+<div class="intro" id="setup" hidden>
+  <div class="icard scard" role="dialog" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">레퍼런스는 몇 개 넣을까요?</h2>
+    <p class="ssub">모티브 캐릭터 사진 칸 개수예요. 개수에 맞게 자리가 자동으로 배치돼요.</p>
+    <div class="opts">
+      <button type="button" class="opt" data-n="1"><span class="mini-sheet n1"><i></i></span><b>1개</b></button>
+      <button type="button" class="opt" data-n="2"><span class="mini-sheet n2"><i></i><i></i></span><b>2개</b></button>
+      <button type="button" class="opt" data-n="3"><span class="mini-sheet n3"><i></i><i></i><i></i></span><b>3개</b></button>
+    </div>
+    <p class="ssub small">나중에 상단 '레퍼런스 개수' 버튼으로 바꿀 수 있어요. 이미 넣은 사진과 이름은 남아 있어요.</p>
   </div>
 </div>
 
@@ -296,7 +325,7 @@ function makePalette(row,pickEl,presets,applyFn){
   set(presets[0]);return set;
 }
 const setBg=makePalette($('#bgSw'),$('#bgPick'),['#ffffff','#f6f1ea','#fde2e4','#ffe8cc','#fff6bf','#e3f4dd','#dcefff','#e6e0ff','#2b2f36','#1d2540'],
-  hex=>{sheetBg=hex;sheet.style.backgroundColor=hex});
+  (hex,ink)=>{sheetBg=hex;sheet.style.backgroundColor=hex;sheet.style.setProperty('--sink',ink)});
 let boxReady=false;
 const setBox=makePalette($('#boxSw'),$('#boxPick'),['#ffffff','#f3e9dc','#f9c9d1','#ffd6a5','#fdf0a6','#cbe9c3','#bfe0ff','#d6ccff','#1f2328','#2b3a67','#5b2a3c'],
   (hex,ink)=>{if(!boxReady)return;
@@ -373,11 +402,35 @@ $('#bgDel').onclick=()=>{bgImg=null;drawBg()};
 /* 안내창: 처음 방문 때 한 번, 이후엔 '사용법' 버튼으로 */
 const intro=$('#intro');
 let seen=false;try{seen=localStorage.getItem('csg_intro_seen')==='1'}catch(e){}
-if(!seen)intro.hidden=false;
-$('#introClose').onclick=()=>{intro.hidden=true;try{localStorage.setItem('csg_intro_seen','1')}catch(e){}};
+const setup=$('#setup');let setupNext=true;
+if(!seen)intro.hidden=false;else{setup.hidden=false}
+$('#introClose').onclick=()=>{intro.hidden=true;try{localStorage.setItem('csg_intro_seen','1')}catch(e){}
+  if(setupNext){setupNext=false;setup.hidden=false}};
 intro.addEventListener('click',e=>{if(e.target===intro)$('#introClose').click()});
-$('#help').onclick=()=>{intro.hidden=false;intro.querySelector('.icard').scrollTop=0};
+$('#help').onclick=()=>{setupNext=false;intro.hidden=false;intro.querySelector('.icard').scrollTop=0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!intro.hidden)$('#introClose').click()});
+
+/* 레퍼런스 개수별 자리 배치 (오른쪽 영역 x 650~1380, y 22~760) */
+const REF_LAYOUT={
+  1:[[110,600]],
+  2:[[70,300],[440,300]],
+  3:[[58,190],[302,190],[546,190]]
+};
+let refCount=3;
+function setRefCount(n){
+  refCount=n;
+  for(let i=1;i<=3;i++){
+    const r=$('#r'+i),t=$('#t'+i),pos=REF_LAYOUT[n][i-1];
+    r.hidden=t.hidden=!pos;if(!pos)continue;
+    const [top,h]=pos;
+    Object.assign(r.style,{left:'650px',top:top+'px',width:'700px',height:h+'px'});
+    Object.assign(t.style,{left:'1076px',top:(top-28)+'px'});
+  }
+  setup.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',+o.dataset.n===n));
+}
+setRefCount(3);
+setup.addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){setRefCount(+o.dataset.n);setup.hidden=true}});
+$('#refBtn').onclick=()=>{setup.hidden=false};
 
 /* 초기화 */
 const rb=$('#reset');
